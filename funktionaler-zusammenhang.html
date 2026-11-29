@@ -493,7 +493,7 @@ function renderHome(){
     const s=examScore(ex);
     h+=`<button class="exam-card" onclick="openExam(${i})">
       <div class="thumb"><img src="${ex.bild}" alt="Skizze ${ex.titel}"></div>
-      <div class="body"><span class="tag">${ex.tag}</span><h3>${ex.titel}</h3>
+      <div class="body"><span class="tag">${ex.tag}</span><h3>${ex.tag}: ${ex.titel}</h3>
       <div class="meta">${s.n} Teilaufgaben · ${s.max} Punkte · gelöst: ${s.done}/${s.n} · <span class="score">${s.p}/${s.max} P.</span></div>
       <div class="bar"><i style="width:${Math.round(100*s.p/s.max)}%"></i></div></div></button>`;
   });
@@ -509,7 +509,7 @@ function openExam(i){
   const s=examScore(ex);
   let h=`<button class="back" onclick="renderHome()">← Alle Prüfungen</button>
   <div class="panel"><span class="tag">${ex.tag}</span> <span class="meta" id="examScore">Punkte: <b>${s.p}</b> / ${s.max}</span>
-  <h2 style="margin:6px 0 8px">2 Funktionaler Zusammenhang – ${ex.titel}</h2><p style="margin:0">${ex.intro}</p>
+  <h2 style="margin:6px 0 8px">${ex.tag} · 2 Funktionaler Zusammenhang – ${ex.titel}</h2><p style="margin:0">${ex.intro}</p>
   <div class="figure"><div class="figrow">${ex.bild2?`<img src="${ex.bild2}" alt="" style="max-height:170px">`:''}<img src="${ex.bild}" alt="Skizze zur Aufgabe"></div></div></div>`;
   ex.aufgaben.forEach((a,k)=>{ h+=`<div class="task" id="t${k}"></div>`; });
   h+=`<div class="actions"><button onclick="resetExam()">Diese Prüfung zurücksetzen</button>${i+1<PRUEFUNGEN.length?`<button class="primary" onclick="openExam(${i+1})">Nächste Prüfung →</button>`:''}</div>`;
@@ -537,7 +537,7 @@ function renderTask(k){
   let tips='';
   for(let t=0;t<s.tips;t++) tips+=`<div class="tipbox"><b>Tipp ${t+1}:</b> ${a.tipps[t]}</div>`;
   const tipLeft=a.tipps.length-s.tips;
-  box.innerHTML=`<div class="task-head"><span class="nr">${a.nr}</span>${status}<span class="pts">${a.punkte} Punkt${a.punkte>1?'e':''}</span></div>
+  box.innerHTML=`<div class="task-head"><span class="nr">${PRUEFUNGEN[cur].tag} · ${a.nr}</span>${status}<span class="pts">${a.punkte} Punkt${a.punkte>1?'e':''}</span></div>
   <div class="task-body">
     ${a.vortext?`<p class="vortext">${a.vortext}</p>`:''}
     <p class="aufg">${a.text}</p>

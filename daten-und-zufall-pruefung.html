@@ -512,7 +512,7 @@ function renderHome(){
     const s=examScore(ex);
     h+=`<button class="exam-card" onclick="openExam(${i})">
       <div class="thumb"><img src="${ex.bild}" alt="Bild zu ${ex.titel}"></div>
-      <div class="body"><span class="tag">${ex.tag}</span><h3>${ex.titel}</h3>
+      <div class="body"><span class="tag">${ex.tag}</span><h3>${ex.tag}: ${ex.titel}</h3>
       <div class="meta">${s.n} Teilaufgaben · ${s.max} Punkte · gelöst: ${s.done}/${s.n} · <span class="score">${s.p}/${s.max} P.</span></div>
       <div class="bar"><i style="width:${Math.round(100*s.p/s.max)}%"></i></div></div></button>`;
   });
@@ -528,15 +528,15 @@ function openExam(i,teil){
   const s=examScore(ex);
   let h=`<button class="back" onclick="renderHome()">← Alle Prüfungen</button>
   <div class="panel"><span class="tag">${ex.tag}</span> <span class="meta" id="examScore">Punkte: <b>${s.p}</b> / ${s.max}</span>
-  <h2 style="margin:6px 0 8px">Daten und Zufall – ${ex.titel}</h2>
+  <h2 style="margin:6px 0 8px">${ex.tag} · Daten und Zufall – ${ex.titel}</h2>
   <div class="jump"><a href="#" onclick="jump('A');return false">Teil A · Wahlblock ${ex.wb||2}</a><a href="#" onclick="jump('B');return false">Teil B · Aufgabe 4</a></div></div>`;
   let last='';
   ex.aufgaben.forEach((a,k)=>{
     if(a.teil!==last){
       last=a.teil;
       h+= a.teil==='A'
-        ? `<h2 class="teil" id="teilA">Teil A · Wahlblock ${ex.wb||2} – Daten und Zufall <span class="meta">ohne Taschenrechner</span></h2>`
-        : `<h2 class="teil" id="teilB">Teil B · Aufgabe 4 – Daten und Zufall <span class="meta">mit Taschenrechner</span></h2><div class="panel">${ex.teilB}</div>`;
+        ? `<h2 class="teil" id="teilA">Teil A · Wahlblock ${ex.wb||2} – Daten und Zufall (${ex.tag}) <span class="meta">ohne Taschenrechner</span></h2>`
+        : `<h2 class="teil" id="teilB">Teil B · Aufgabe 4 – Daten und Zufall (${ex.tag}) <span class="meta">mit Taschenrechner</span></h2><div class="panel">${ex.teilB}</div>`;
     }
     h+=`<div class="task" id="t${k}"></div>`;
   });
@@ -567,7 +567,7 @@ function renderTask(k){
   let tips='';
   for(let t=0;t<s.tips;t++) tips+=`<div class="tipbox"><b>Tipp ${t+1}:</b> ${a.tipps[t]}</div>`;
   const tipLeft=a.tipps.length-s.tips;
-  box.innerHTML=`<div class="task-head"><span class="nr">${a.nr}</span>${status}<span class="pts">${a.punkte} Punkt${a.punkte>1?'e':''}</span></div>
+  box.innerHTML=`<div class="task-head"><span class="nr">${PRUEFUNGEN[cur].tag} · ${a.nr}</span>${status}<span class="pts">${a.punkte} Punkt${a.punkte>1?'e':''}</span></div>
   <div class="task-body">
     ${a.vortext?`<div class="vortext">${a.vortext}</div>`:''}
     <p class="aufg">${a.text}</p>
